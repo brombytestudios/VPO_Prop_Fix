@@ -1,37 +1,52 @@
-# VPO Prop Fix
+![PoV VPO Prop Fix](https://cdn.hexium.gg/upload/3520/images/3990ad286f98089c99d8b47e.png)
 
-Client fix for a NullReferenceException in ValheimPerformanceOptimizations (VPO 2.3.0) that appears when Path of Valheiman builds its treasure map props.
+# PoV VPO Prop Fix
 
-## Features
+> **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
 
-- VPO adds a `VPOBatchedPrefab` component to vanilla prefabs, with two public lists (`instances` and `toggledRenderers`) that are copied along with the prefab.
-- Path of Valheiman builds props from copies of such prefabs and removes components, renderers and LOD groups with `DestroyImmediate`. The copied lists then point to destroyed objects, and VPO's `FallbackToUnityRendering` throws at the first destroyed entry.
-- A Harmony prefix on `FallbackToUnityRendering` and `ResumeIndirectRendering` removes destroyed entries from both lists before VPO walks them.
-- It acts only when VPO really switches rendering path, and copies a list only if an entry is actually missing.
-- VPO itself is not modified. Without VPO the plugin does nothing.
+Small client fix for **ValheimPerformanceOptimizations (VPO) 2.3.0** together with **Path of Valheiman**: stops a NullReferenceException in VPO when PoV builds its treasure map props.
 
-## Requirements
+## The problem
 
-- Valheim with BepInEx.
-- ValheimPerformanceOptimizations (VPO) 2.3.0 (soft dependency, patched at runtime).
-- Path of Valheiman, whose props trigger the problem.
+VPO adds a `VPOBatchedPrefab` component to vanilla prefabs, with two lists that are copied along with the prefab. PoV builds its props from copies of such prefabs and removes components and renderers from them. The copied lists then point to destroyed objects, VPO's `FallbackToUnityRendering` throws at the first one, and the remaining renderers of the prop are never switched back on.
 
-Unofficial add-on for Path of Valheiman by treextr, not affiliated with or endorsed by treextr. It ships no Path of Valheiman code or graphics and hooks into PoV at runtime. VPO is a separate mod; this plugin ships none of its code and is not affiliated with or endorsed by its author.
+## What it does
+
+- Removes destroyed entries from both lists right before VPO walks them (Harmony prefix on `FallbackToUnityRendering` and `ResumeIndirectRendering`).
+- Acts only when VPO really switches the rendering path, and copies a list only if an entry is actually missing.
+- VPO itself is not changed. Without VPO the mod does nothing.
 
 ## Installation
 
-Put the DLL into `BepInEx/plugins/VPO_Prop_Fix/`.
+Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plugins/Valheim_Senfdeckel-PoV_VPO_Prop_Fix/`.
 
-Client only. The server does not draw anything.
+**Client only.** The server draws nothing.
 
 ## Configuration
 
 None.
 
+## Compatibility
+
+- Made for VPO 2.3.0 and Path of Valheiman 6.0.16.
+- Also in use on our server with Path of Valheiman 7.0.2 (beta); no VPO errors in a player's log.
+
+## Credits
+
+- [ValheimPerformanceOptimizations](https://valheim.hexium.gg/mods/ontrigger/ValheimPerformanceOptimizations) by ontrigger and [Path of Valheiman](https://valheim.hexium.gg/mods/treextr/PathOfValheiman) by treextr. This is an **unofficial fix**, not affiliated with or endorsed by either author. It ships none of their code and hooks into them at runtime.
+- Icon rendered with the author's own tools.
+
+## Download
+
+Releases are on Hexium: https://valheim.hexium.gg/mods/Valheim_Senfdeckel/PoV_VPO_Prop_Fix
+
 ## Building
 
-C# 5, compiled with `csc` from .NET Framework 4 via `Build-VpoPropFix.ps1`. The script expects a local Valheim dedicated server with BepInEx next to the Tools folder; adjust the paths to build elsewhere.
+C# 5, compiled with `csc` from .NET Framework 4 by the `Build-*.ps1` script in this repository. The script expects a
+local Valheim dedicated server with BepInEx (and Path of Valheiman where needed) in a `server` folder next to the
+`Tools` folder this project came from; adjust the paths to build elsewhere. Offline tests, where present, are in `test/`.
 
 ## License
 
-All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or redistribute it.
+All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or
+redistribute it. See `LICENSE`.
