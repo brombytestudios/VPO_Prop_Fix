@@ -29,7 +29,7 @@ None.
 ## Compatibility
 
 - Made for VPO 2.3.0 and Path of Valheiman 6.0.16.
-- Also in use on our server with Path of Valheiman 7.0.2 and, since 2026-12-07, 7.2.1 (beta); under 7.0.2 a player's log showed no VPO errors.
+- Also in use in our players' setup with Path of Valheiman 7.0.2, 7.2.1 and, since the evening of 2026-12-07, 7.3.0 (beta); under 7.0.2 a player's log showed no VPO errors.
 
 ## Credits
 
