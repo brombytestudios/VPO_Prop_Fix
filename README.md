@@ -28,8 +28,9 @@ None.
 
 ## Compatibility
 
-- Made for VPO 2.3.0 and Path of Valheiman 6.0.16.
-- Also in use in our players' setup with Path of Valheiman 7.0.2, 7.2.1 and, since the evening of 2026-12-07, 7.3.0 (beta); under 7.0.2 a player's log showed no VPO errors.
+- Made for VPO 2.3.0 and Path of Valheiman. PoV 7 is not on Hexium yet, so this package lists only VPO: install Path of Valheiman 7 yourself. PoV 6 is no longer supported; older versions listed PoV 6.0.16 as a dependency.
+- In use in our players' setup with Path of Valheiman 7.0.2, 7.2.1 and 7.3.0 and, since 2026-12-09 (our Version 3.0.0), with **7.5.1**; under 7.0.2 a player's log showed no VPO errors. Before the switch to 7.5.1, a free test under 7.5.1 with one player (about 17 minutes) loaded 101 plugins on the client, none failed, and the log had no error lines from this mod. The mod does not call into PoV's code (read from the IL).
+- 1.0.1 is the same code as 1.0.0; only the version number changed (compared in the IL). Everything above was run with 1.0.0.
 
 ## Credits
 
